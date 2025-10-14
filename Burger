@@ -1,3 +1,6 @@
+    LOGIN.HTML
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,10 +11,10 @@
 </head>
 <body>
     <div>
-        <h1>Login Page</h1>
-        <label for="" >Username</label>
+        <h1 style="color:rgb(255, 255, 255) ;">Login Page</h1>
+        <label for="" style="font-family: 'Times New Roman', Times, serif;" ><b>Username</b></label>
         <input type="text" placeholder="Username" id="uname"><br>
-        <label for="" >Password</label>
+        <label for="" style="font-family: 'Times New Roman', Times, serif;" ><b>Password</b></label>
         <input type="password" placeholder="Password" id="pass"><br>
         <button type="submit" onclick="Login()">Login</button>
     </div>
@@ -23,7 +26,8 @@
             var username=document.getElementById("uname").value;
             var password=document.getElementById("pass").value;
             if (username==="admin" & password==="admin@123") {
-                document.writeln("login successful");
+                  // Redirect to home page
+            window.location.href = "home.html"; // Make sure this path is correct
             }
             else{
                 document.writeln("Wrong username or password");
@@ -36,7 +40,125 @@
 
 
 ===================================================================================================================================================================================
-css
+HOME.HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger Heaven</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">🍔 Burger Heaven</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Menu</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Burger Heaven</h1>
+    <p>Delicious, Juicy, Unforgettable Burgers</p>
+    <button onclick="exploreMenu()">Explore Menu</button>
+  </section>
+
+  <section class="burger-gallery">
+    <h2>Popular Burgers</h2>
+    <div class="burger-cards">
+      <div class="burger-card">
+        <img src="/Assets/burger1.jpg" alt="Classic Burger">
+        <h3>Classic Burger </h3>
+        <p>Price=150</p>
+        <button type="button" onclick="Add('Classic Burger',150)">Add</button>
+      </div>
+      <div class="burger-card">
+        <img src="/Assets/burger2.jpg" alt="Cheese Burger">
+        <h3>Veg Burger</h3>
+        <p> price 200</p>
+        <button type="button"onclick="Add('Classic Burger',200)">Add</button>
+      </div>
+      <div class="burger-card">
+        <img src="/Assets/burger3.jpg" alt="Bacon Burger">
+        <h3>Cheese Burger</h3>
+        <p> price 350</p>
+        <button type="button" onclick="Add('Classic Burger',350)">Add</button>
+      </div>
+      <div class="burger-card">
+        <img src="/Assets/burger4.jpg" alt="Bacon Burger">
+        <h3>Chicken Single Patty Burger</h3>
+        <p> price 450</p>
+        <button type="button"onclick="Add('Classic Burger',450)">Add</button>
+      </div>
+      <div class="burger-card">
+        <img src="/Assets/burger5.jpg" alt="Bacon Burger">
+        <h3> Double Patty Combo</h3>
+        <p> price 500</p>
+        <button type="button"onclick="Add('Classic Burger',500)">Add</button>
+      </div>
+    </div>
+  </section>
+
+  <div>
+<h1>Your orders</h1>
+<div id="OrderList">no items added yet...</div>
+<h3>Total :<span id="totalAmount">0</span></h3>
+<button onclick="placeOrder()">Place Order</button>
+  </div>
+  <!-- <section class="cart" id="cart">
+  <h2>🛒 Your Cart</h2>
+  <div id="cart-items"></div>
+  <p id="total">Total: ₹0</p>
+</section> -->
+
+
+  <footer>
+    <p>&copy; 2025 Burger Heaven. All rights reserved.</p>
+  </footer>
+
+  
+    <script src="/home.js"></script>
+    
+  
+</body>
+</html>
+
+===========================================================================================================================================
+HOME.JS
+
+       function exploreMenu() {
+  document.querySelector('.burger-gallery').scrollIntoView({ behavior: 'smooth' });
+}
+
+let order=[];
+let total=0;
+
+   function Add(name,price){
+        order.push({name,price});
+        total+=price;
+        updateOrderList();
+   }
+
+   function updateOrderList(){
+    const orderdiv=document.getElementById("OrderList");
+    orderdiv.innerHTML="";
+
+    order.forEach((item,i) => {
+        const line=document.createElement("div");
+        line.textContent=`${i+1}.${item.name} -Rs${item.price}`;
+        orderdiv.appendChild(line);
+    });
+    document.getElementById("totalAmount").textContent=total;
+   }
+===============================================================================================================
+
+STYLE.CSS
+
 /* Global Styles */
 body {
   margin: 0;
@@ -111,4 +233,202 @@ button:hover {
   margin-top: 12px;
   text-align: center;
   font-weight: bold;
+}
+
+===========================================================================================================================
+
+HOME.CSS
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff8f0;
+  color: #333;
+}
+
+/* Style for Add buttons inside burger cards */
+.burger-card button {
+  margin: 10px;
+  padding: 10px 20px;
+  background-color: #ff5722; /* Nice burger-orange color */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.burger-card button:hover {
+  background-color: #e64a19;
+  transform: scale(1.05);
+}
+
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #ff5722;
+  color: white;
+}
+.navbar a {
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  /* background: url('images/hero-burger.jpg') no-repeat center/cover;
+  color: white; */
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+.hero button {
+  padding: 0.8rem 1.5rem;
+  background-color: #ff9800;
+  border: none;
+  font-size: 1rem;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.hero button:hover {
+  background-color: #e68900;
+}
+
+/* Burger Gallery */
+.burger-gallery {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+.burger-gallery h2 {
+  margin-bottom: 2rem;
+}
+.burger-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.burger-card {
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 250px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.burger-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.burger-card h3 {
+  padding: 1rem;
+}
+.burger-card:hover {
+  transform: scale(1.05);
+}
+
+.cart {
+  padding: 2rem;
+  background-color: #fff3e0;
+  margin: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.cart h2 {
+  margin-bottom: 1rem;
+}
+
+#cart-items {
+  margin-bottom: 1rem;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+/* ===== Cart / Orders Section ===== */
+#OrderList,
+#totalAmount {
+  font-size: 1rem;
+  color: #333;
+}
+
+#OrderList {
+  background-color: #fff3e0;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 10px;
+  min-height: 50px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#OrderList .order-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+div h1 {
+  margin-top: 2rem;
+  text-align: center;
+  color: #ff5722;
+}
+
+div h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+button[onclick="placeOrder()"] {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[onclick="placeOrder()"]:hover {
+  background-color: #388e3c;
+}
+
+
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #333;
+  color: white;
 }
